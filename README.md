@@ -1,7 +1,10 @@
 # Sentinel console (prototype)
 
-A small web console for the [cipher-sentinel](https://github.com/leifdavisson/cipher-sentinel)
-scanner, for internal testing. Type addresses, watch the scan run, read the
+A collaboration between Marco Mata ([@marcopoveiro](https://github.com/marcopoveiro)) and
+Leif Davisson ([@leifdavisson](https://github.com/leifdavisson)), author of the
+[cipher-sentinel](https://github.com/leifdavisson/cipher-sentinel) scanner.
+
+A small web console for the cipher-sentinel scanner, for internal testing. Type addresses, watch the scan run, read the
 result as status lights, and look up what each finding means and what to replace.
 
 It is a separate add-on. It starts the unmodified `sentinel` binary and reads
@@ -64,15 +67,24 @@ it, put it behind a reverse proxy that adds login and TLS, and set
 ## Limits
 
 - Network scans only. The scanner's local file scan (`--local`) is not exposed.
-- It shows what the scanner reports, including the scanner's known mistakes.
-  The help text notes one of them (self-signed certificates with a short key).
-- "Could not check" is shown as an empty light, never as green. The scanner
-  itself prints "no findings" in that case.
+- It shows what the scanner reports, including the known mistakes of the
+  pinned scanner version. The help text notes one of them (self-signed
+  certificates with a short key); fixes for it and others are proposed in
+  cipher-sentinel pull requests #12 to #21.
+- "Could not check" is shown as an empty light, never as green. The pinned
+  scanner version prints "no findings" in that case (fixed in
+  cipher-sentinel #16).
 - Prototype. Checked by hand and with a smoke test against a lab of test
   servers; it has no automated test suite yet and has not been tried on phone
   screens.
-- Not yet licensed. It is meant to be offered to the cipher-sentinel project,
-  which is AGPL-3.0-only.
+- Not yet licensed. The licence will be agreed with Leif; cipher-sentinel
+  itself is AGPL-3.0-only.
+
+## Why a separate repository
+
+cipher-sentinel promises a single CLI binary with no web servers or daemons,
+and it removed its container files on purpose. The console is kept apart so the
+scanner stays that way: this repository only builds and drives it.
 
 ## Files
 

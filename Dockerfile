@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Marco Mata and Sentinel console contributors
+# SPDX-License-Identifier: AGPL-3.0-only
 # Sentinel console: the sentinel scanner plus a small web console, in one image.
 #
 #   docker compose up --build      first build compiles the scanner (a few minutes)

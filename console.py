@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Marco Mata and Sentinel console contributors
+# SPDX-License-Identifier: AGPL-3.0-only
 """Sentinel console (prototype).
 
 A small web console around the `sentinel` scanner: type addresses, watch the

@@ -26,6 +26,7 @@ Leif Davisson ([@leifdavisson](https://github.com/leifdavisson)), author of ciph
 - [Limits](#limits)
 - [Why a separate repository](#why-a-separate-repository)
 - [Files](#files)
+- [Licence](#licence)
 
 ## What it does
 
@@ -208,8 +209,7 @@ will use.
   [#16](https://github.com/leifdavisson/cipher-sentinel/pull/16)).
 - **Prototype.** Checked by hand and with a smoke test against a lab of test servers. No
   automated test suite yet, and not tried on phone screens.
-- **Licence.** Not licensed yet; it will be agreed with Leif. cipher-sentinel itself is
-  AGPL-3.0-only.
+- **Licence.** GNU AGPL-3.0-only, the same as cipher-sentinel. See [Licence](#licence).
 
 ## Why a separate repository
 
@@ -226,3 +226,16 @@ repository only builds and drives it.
 | `help.json` | Plain-language explanation of every finding |
 | `Dockerfile`, `compose.yaml` | Build and run |
 | `screenshots/` | The images in this README (taken against a test lab) |
+| `LICENSE` | GNU Affero General Public License v3 |
+
+## Licence
+
+Sentinel console is free and open-source software, licensed under the
+**GNU Affero General Public License v3.0 only** (`AGPL-3.0-only`), the same licence as
+cipher-sentinel. See [`LICENSE`](LICENSE).
+
+You may use, study, change and share it. If you change it and let others use it over a
+network, you must offer them the source code of your changed version under the same licence.
+
+Contributions are welcome. By sending a pull request you agree that your contribution is
+licensed under `AGPL-3.0-only`.

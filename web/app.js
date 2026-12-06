@@ -1,3 +1,5 @@
+// Copyright (C) 2026 Marco Mata and Sentinel console contributors
+// SPDX-License-Identifier: AGPL-3.0-only
 // Sentinel console page logic.
 // Everything that comes from a scan is written with textContent, never as HTML.
 (() => {

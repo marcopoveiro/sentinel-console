@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="console-token" content="{{TOKEN}}">
+<title>Sentinel console</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<header class="bar">
+  <h1 class="name">Sentinel console</h1>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-scan" aria-controls="view-scan" aria-selected="true">Scan</button>
+    <button type="button" role="tab" id="tab-help" aria-controls="view-help" aria-selected="false">Help</button>
+  </nav>
+  <p class="meta">scanner {{VERSION}}</p>
+</header>
+
+<main>
+
+<section id="view-scan" role="tabpanel" aria-labelledby="tab-scan">
+  <div class="deck">
+
+    <form id="scan-form" class="request" novalidate>
+      <h2><label for="targets">Addresses to check</label></h2>
+      <textarea id="targets" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"
+        placeholder="192.168.1.10:443&#10;switch-01&#10;ssh://10.0.0.5:22&#10;10.0.0.0/28:443"></textarea>
+      <p class="hint">One per line. A name or IP address, with a port if it is not 443. Start with ssh:// for SSH.</p>
+
+      <fieldset class="depth">
+        <legend>Depth</legend>
+        <label><input type="radio" name="mode" value="fast"> <b>fast</b> <span>1 connection per address. The basics.</span></label>
+        <label><input type="radio" name="mode" value="audit" checked> <b>audit</b> <span>Up to 3. Also checks for old RSA key exchange.</span></label>
+        <label><input type="radio" name="mode" value="extensive"> <b>extensive</b> <span>Up to 12. Also tries old protocols and weak ciphers.</span></label>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="allow-private" checked> <span>Allow private addresses <small>(10.x, 172.16 to 31.x, 192.168.x)</small></span></label>
+
+      <div class="actions">
+        <button type="submit" id="run" class="key">Run scan</button>
+        <p id="form-msg" class="form-msg" role="alert"></p>
+      </div>
+    </form>
+
+    <section class="session" aria-labelledby="session-title">
+      <header class="session-head">
+        <h2 id="session-title">Session</h2>
+        <button type="button" id="copy" class="quiet">Copy output</button>
+      </header>
+      <div id="term" class="term" role="log" aria-live="polite" tabindex="0" aria-label="Scan output"></div>
+      <footer class="statusline">
+        <span id="st-state">idle</span>
+        <span id="st-time"></span>
+      </footer>
+    </section>
+
+  </div>
+
+  <div class="results">
+    <section class="plate-wrap" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p id="summary" class="summary">Lights appear here after a scan. Each light is one finding; select it to see what it means.</p>
+      <ol id="plate" class="plate"></ol>
+      <ul id="legend" class="legend" aria-label="What the colours mean"></ul>
+    </section>
+    <aside id="detail" class="detail" aria-live="polite" aria-label="Selected finding"></aside>
+  </div>
+</section>
+
+<section id="view-help" role="tabpanel" aria-labelledby="tab-help" hidden>
+  <div class="help">
+    <div class="help-side">
+      <section>
+        <h2>How to read the lights</h2>
+        <ul id="help-lights" class="help-lights"></ul>
+      </section>
+      <section>
+        <h2>Words used here</h2>
+        <dl id="help-words" class="words"></dl>
+      </section>
+      <section>
+        <h2>What the console does</h2>
+        <div id="help-about" class="about"></div>
+      </section>
+    </div>
+    <section class="help-main">
+      <h2><label for="help-filter">What each finding means</label></h2>
+      <input id="help-filter" type="search" class="filter" placeholder="Filter, for example: certificate, SSH, RSA" autocomplete="off" spellcheck="false">
+      <p id="help-empty" class="hint" hidden>No finding matches that word.</p>
+      <div id="help-findings"></div>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

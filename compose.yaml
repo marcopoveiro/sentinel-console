@@ -1,0 +1,29 @@
+# Sentinel console.
+#
+#   docker compose up --build        (podman compose works the same way)
+#   open http://127.0.0.1:8088
+#
+services:
+  console:
+    build: .
+    image: sentinel-console:prototype
+    ports:
+      # Reachable from this machine only. Read "Before you open it to others"
+      # in README.md before changing the left-hand side.
+      - "127.0.0.1:8088:8088"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python3", "-I", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/healthz', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    # Names that only this machine knows (from /etc/hosts) are not visible in
+    # the container. List them here if you want to scan them by name:
+    # extra_hosts:
+    #   - "switch-01:192.168.1.20"

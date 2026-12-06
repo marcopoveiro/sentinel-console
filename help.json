@@ -1,0 +1,163 @@
+{
+  "about": [
+    "The console runs the sentinel scanner on this machine and shows what it reports.",
+    "A scan looks at each lock from outside. It never logs in and never changes anything on the device.",
+    "Each address gets at most 1, 3 or 12 connections, depending on the depth you pick."
+  ],
+  "lights": [
+    {"sev": "CRITICAL", "word": "Dangerous", "act": "Fix now. This protection can be broken today."},
+    {"sev": "HIGH", "word": "Weak", "act": "Replace soon. There are known attacks or the item has stopped being valid."},
+    {"sev": "MEDIUM", "word": "Ageing", "act": "Plan to replace. It works today but will not last."},
+    {"sev": "LOW", "word": "Could be better", "act": "Improve at the next renewal or update."},
+    {"sev": "INFO", "word": "Note", "act": "Nothing to do. Worth knowing."},
+    {"sev": "CLEAR", "word": "Nothing found", "act": "The address was checked and the scanner found no problem."},
+    {"sev": "NONE", "word": "Could not check", "act": "No result. This is not the same as good: read the reason and try again."}
+  ],
+  "findings": [
+    {
+      "id": "RSA-1024-KEY-OR-CERT",
+      "title": "Very short RSA or DSA key",
+      "means": "The key that proves who this device is, or that protects its connections, is shorter than 2048 bits.",
+      "why": "Keys this short can be broken with ordinary computers today. Someone could pretend to be this device or read its traffic.",
+      "replace": "Make a new key now: RSA 3072 or longer, ECDSA P-256, or Ed25519 for SSH. Issue a new certificate with it and remove the old key."
+    },
+    {
+      "id": "TLS-DEPRECATED-PROTOCOL-OR-BROKEN-CIPHER",
+      "title": "Old protocol or broken cipher accepted",
+      "means": "The server still accepts SSL 3.0, TLS 1.0 or TLS 1.1, or a cipher that gives no real protection (NULL, EXPORT, RC4, 3DES).",
+      "why": "These have known, practical attacks. Some of them do not encrypt at all.",
+      "replace": "Allow only TLS 1.2 and TLS 1.3, and remove the NULL, EXPORT, RC4 and 3DES cipher suites. On older devices this usually needs a firmware update."
+    },
+    {
+      "id": "SSH-DEPRECATED-DSA-OR-SHA1-KEX",
+      "title": "SSH offers DSA or SHA-1 key exchange",
+      "means": "The SSH server offers DSA keys, or sets up connections with methods built on SHA-1.",
+      "why": "Both are broken. An attacker sitting between you and the device may be able to weaken or take over the connection.",
+      "replace": "Remove diffie-hellman-group1-sha1, diffie-hellman-group14-sha1 and ssh-dss from the server settings. Use curve25519-sha256 or mlkem768x25519-sha256."
+    },
+    {
+      "id": "STATIC-RSA-TLS12",
+      "title": "Old RSA key exchange accepted",
+      "means": "The server still agrees to set up connections the old way, where one long-lived key protects every session.",
+      "why": "If that one key ever leaks or is broken, every conversation recorded in the past can be opened.",
+      "replace": "Turn off the TLS_RSA_WITH cipher suites. Keep TLS 1.3 and the ECDHE suites of TLS 1.2."
+    },
+    {
+      "id": "TLS-WEAK-FFDHE-PARAMS",
+      "title": "Weak Diffie-Hellman size",
+      "means": "The server sets up connections with a Diffie-Hellman group smaller than 2048 bits.",
+      "why": "Groups this small can be broken by well-funded attackers. The attack is known as Logjam.",
+      "replace": "Use ECDHE instead, or a group of at least 2048 bits (ffdhe2048 or larger)."
+    },
+    {
+      "id": "CERT-WEAK-SHA1-SIGNATURE",
+      "title": "Certificate signed with SHA-1",
+      "means": "The seal that proves the certificate is genuine was made with SHA-1.",
+      "why": "SHA-1 seals can be forged. Browsers and modern clients reject these certificates.",
+      "replace": "Issue a new certificate signed with SHA-256 or better."
+    },
+    {
+      "id": "CERT-EXPIRED",
+      "title": "Certificate has expired",
+      "means": "The end date written in the certificate has passed.",
+      "why": "Clients show warnings or refuse to connect, and people learn to click through warnings.",
+      "replace": "Renew the certificate and install the new one."
+    },
+    {
+      "id": "CERT-NOT-YET-VALID",
+      "title": "Certificate is not valid yet",
+      "means": "The start date written in the certificate is in the future.",
+      "why": "Clients refuse it. Often the clock of the device is wrong.",
+      "replace": "Check the date and time on the device, then reissue the certificate if needed."
+    },
+    {
+      "id": "CERT-HOSTNAME-MISMATCH",
+      "title": "Certificate is for a different name",
+      "means": "The name you scanned is not among the names written in the certificate.",
+      "why": "Clients cannot be sure they reached the right server, so they warn or refuse.",
+      "replace": "Issue a certificate that lists this name, or connect with the name the certificate was made for."
+    },
+    {
+      "id": "MISSING-PQC-HYBRID-KEX-TLS",
+      "title": "No post-quantum key exchange",
+      "means": "Connections are set up with methods that are safe today but that a future quantum computer could break.",
+      "why": "Traffic recorded now could be opened later. NIST plans to retire these methods after 2030 and forbid them after 2035.",
+      "replace": "Update the server software and switch on the hybrid group X25519MLKEM768. OpenSSL 3.5 and newer support it."
+    },
+    {
+      "id": "TLS-WEAK-LEGACY-CBC",
+      "title": "Old CBC ciphers accepted",
+      "means": "The server still offers an older way of scrambling data, called CBC mode.",
+      "why": "CBC has a long history of attacks. It is not broken outright in TLS 1.2, but it is fragile.",
+      "replace": "Keep the AES-GCM and ChaCha20-Poly1305 cipher suites and turn the CBC ones off."
+    },
+    {
+      "id": "SSH-LEGACY-RSA-OR-MISSING-MLKEM",
+      "title": "SSH server is not quantum-ready",
+      "means": "The SSH server offers the old ssh-rsa signature, or has no post-quantum key exchange.",
+      "why": "ssh-rsa relies on SHA-1, which is broken. Without ML-KEM, sessions recorded today could be opened by a future quantum computer.",
+      "replace": "Update to OpenSSH 9.9 or newer (version 10.0 uses mlkem768x25519 by default) and remove ssh-rsa from the host key algorithms."
+    },
+    {
+      "id": "CA-TRUST-WEAK-RSA-1024",
+      "title": "Issuing authority has a very short key",
+      "means": "A certificate authority in the chain uses an RSA key shorter than 2048 bits.",
+      "why": "Anyone who breaks that key can issue fake certificates that this chain would trust.",
+      "replace": "Replace the authority certificate with one that uses RSA 3072 or ECDSA P-256, then reissue the certificates under it.",
+      "note": "Scanner 0.1.0-beta.1 also shows this light when a device presents its own self-signed certificate with a short key, and in that case it does not report expiry or SHA-1 for the same certificate. If the device is self-signed, treat this light as dangerous."
+    },
+    {
+      "id": "RSA-CERT-ECDSA-MIGRATION",
+      "title": "RSA certificate",
+      "means": "The certificate uses RSA at a size that is fine today.",
+      "why": "RSA is on the list to be retired after 2030, because quantum computers are expected to break it.",
+      "replace": "At the next renewal consider ECDSA P-256, which is smaller and faster. Plan for ML-DSA certificates once your certificate authority issues them."
+    },
+    {
+      "id": "CERT-EXPIRING-SOON",
+      "title": "Certificate expires soon",
+      "means": "The certificate is still valid but close to its end date.",
+      "why": "When it runs out, connections start failing.",
+      "replace": "Renew it now, and set up automatic renewal if the device allows it."
+    },
+    {
+      "id": "SSH-RSA-KEY-ED25519-MIGRATION",
+      "title": "RSA key used for SSH",
+      "means": "An SSH key uses RSA at a size that is fine today.",
+      "why": "It works, but RSA is slower and is scheduled to be retired.",
+      "replace": "Create an Ed25519 key with ssh-keygen -t ed25519 and move over at your own pace."
+    },
+    {
+      "id": "LOCAL-RSA-PRIVATE-KEY-MIGRATION",
+      "title": "RSA private key on disk",
+      "means": "A private key file on this machine uses RSA at a size that is fine today.",
+      "why": "It works, but RSA is scheduled to be retired after 2030.",
+      "replace": "When the certificate or service that uses this key is renewed, create an ECDSA or Ed25519 key instead."
+    },
+    {
+      "id": "SSH-KNOWN-HOSTS-RSA-ENTRY",
+      "title": "RSA entry in known_hosts",
+      "means": "This machine remembers a server by its RSA host key.",
+      "why": "Only a note: the server it points to still identifies itself with RSA.",
+      "replace": "When that server gets an Ed25519 host key, refresh the entry."
+    },
+    {
+      "id": "UNVERIFIED-KEY-SIZE-UNKNOWN",
+      "title": "Key found, size unknown",
+      "means": "A key file was found, but the scanner could not read its size. Usually the file is password-protected or damaged.",
+      "why": "Not a problem by itself. It means this key was not judged.",
+      "replace": "Check the key by hand. If it is RSA shorter than 2048 bits, replace it."
+    }
+  ],
+  "words": [
+    {"term": "TLS", "meaning": "The lock on a web or management connection. It is the s in https."},
+    {"term": "SSH", "meaning": "The secure remote login used to manage servers and network devices."},
+    {"term": "Certificate", "meaning": "A device's identity card. It carries a public key, a name and an expiry date."},
+    {"term": "Key exchange", "meaning": "How the two sides agree on a secret at the start of a connection."},
+    {"term": "Cipher", "meaning": "The method that scrambles the data once the connection is up."},
+    {"term": "Forward secrecy", "meaning": "Each session gets its own throwaway key, so a stolen long-term key cannot open old recordings."},
+    {"term": "Post-quantum", "meaning": "Methods built to stay safe against future quantum computers: ML-KEM for key exchange, ML-DSA for signatures."},
+    {"term": "Hybrid", "meaning": "An older and a newer method used together, so the connection stays safe if either one holds."},
+    {"term": "Self-signed", "meaning": "A certificate the device made for itself, with no outside authority vouching for it. Common on switches, firewalls and management cards."}
+  ]
+}
